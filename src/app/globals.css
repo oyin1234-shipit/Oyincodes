@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Editorial Atlas — centralized visual tokens
+   Palette: warm ivory, deep navy, cobalt interactive, coral signal
+   ========================================================================== */
+:root {
+  --background: #f7f3ea;
+  --foreground: #101c36;
+  --muted: #5b6680;
+  --muted-foreground: #5b6680;
+  --surface: #fffdf8;
+  --surface-subtle: #fbf8f1;
+  --surface-hover: #f1ece1;
+  --border: #dcd4c4;
+  --border-hover: #b9b09c;
+
+  --primary: #2450e8;
+  --primary-hover: #1c40c4;
+  --primary-foreground: #fffdf8;
+  --secondary: #ede6d8;
+  --accent: #e86a50;
+  --accent-hover: #d6543b;
+  --accent-foreground: #fffdf8;
+
+  --radius: 0.375rem;
+  --radius-lg: 0.625rem;
+  --shadow-subtle: 0 10px 30px -20px rgba(16, 28, 54, 0.28);
+  --shadow-soft: 0 22px 48px -30px rgba(16, 28, 54, 0.32);
+
+  --duration: 550ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --stagger: 75ms;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-[var(--background)] font-body text-[var(--foreground)] antialiased;
+  }
+
+  ::selection {
+    background-color: #d5e2ff;
+    color: #101c36;
+  }
+
+  :focus-visible {
+    outline-color: var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Small, deliberately restrained editorial label */
+  .tech-label {
+    @apply font-mono text-[10px] font-medium uppercase tracking-[0.18em];
+  }
+
+  .editorial-rule {
+    @apply h-px bg-navy-900/15;
+  }
+
+  .link-underline {
+    @apply relative inline-flex items-center gap-1.5 transition-colors;
+  }
+
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    height: 1px;
+    width: 100%;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 220ms var(--ease);
+  }
+
+  .link-underline:hover::after,
+  .link-underline:focus-visible::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Crisp hairline rule texture — no gradients, no glassmorphism */
+.rule-grid {
+  background-image:
+    linear-gradient(to right, rgba(16, 28, 54, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 28, 54, 0.055) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.rule-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(247, 243, 234, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(247, 243, 234, 0.07) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Purposeful motion */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes swap-turn {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(180deg);
+  }
+}
+
+.reveal {
+  animation: reveal-up var(--duration) var(--ease) both;
+}
+
+.reveal-fade {
+  animation: reveal-fade var(--duration) var(--ease) both;
+}
+
+.reveal-stagger > * {
+  animation: reveal-up var(--duration) var(--ease) both;
+}
+
+.reveal-stagger > *:nth-child(1) { animation-delay: 0ms; }
+.reveal-stagger > *:nth-child(2) { animation-delay: var(--stagger); }
+.reveal-stagger > *:nth-child(3) { animation-delay: calc(var(--stagger) * 2); }
+.reveal-stagger > *:nth-child(4) { animation-delay: calc(var(--stagger) * 3); }
+.reveal-stagger > *:nth-child(5) { animation-delay: calc(var(--stagger) * 4); }
+.reveal-stagger > *:nth-child(6) { animation-delay: calc(var(--stagger) * 5); }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .reveal-fade,
+  .reveal-stagger > * {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

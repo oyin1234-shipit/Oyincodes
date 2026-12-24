@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="verbball">
+  <rect width="64" height="64" rx="12" fill="#f7f3ea"/>
+  <path d="M10 44 C10 27 22 16 35 19 C47 22 50 36 40 42 C30 48 21 40 27 31 C33 22 44 24 50 33" fill="none" stroke="#2450e8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="54" cy="36" r="4" fill="#e86a50"/>
+</svg>
