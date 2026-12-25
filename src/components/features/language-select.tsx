@@ -9,6 +9,7 @@ interface LanguageSelectProps<T extends SourceLanguageValue> {
   value: T;
   onChange: (value: T) => void;
   allowAutoDetect?: boolean;
+  exclude?: SourceLanguageValue;
 }
 
 export function LanguageSelect<T extends SourceLanguageValue>({
@@ -17,6 +18,7 @@ export function LanguageSelect<T extends SourceLanguageValue>({
   value,
   onChange,
   allowAutoDetect = false,
+  exclude,
 }: LanguageSelectProps<T>) {
   const selected = LANGUAGES.find((language) => language.code === value);
 
@@ -34,7 +36,11 @@ export function LanguageSelect<T extends SourceLanguageValue>({
         >
           {allowAutoDetect ? <option value="auto">Auto-detect</option> : null}
           {LANGUAGES.map((language) => (
-            <option key={language.code} value={language.code}>
+            <option
+              key={language.code}
+              value={language.code}
+              disabled={language.code === exclude}
+            >
               {language.name} · {language.nativeName}
             </option>
           ))}

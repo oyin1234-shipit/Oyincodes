@@ -47,8 +47,11 @@ if (/AQ\.Ab8|AIza[A-Za-z0-9_-]{20,}/.test(exampleEnv)) {
 const navigation = fs.readFileSync(path.join(srcDir, "lib", "navigation.ts"), "utf8");
 const hrefs = [...navigation.matchAll(/href:\s*"([^"]+)"/g)].map((m) => m[1]);
 for (const href of new Set(hrefs)) {
+  const pathname = href.split("#")[0] || "/";
   const pagePath =
-    href === "/" ? path.join(srcDir, "app", "page.tsx") : path.join(srcDir, "app", href.slice(1), "page.tsx");
+    pathname === "/"
+      ? path.join(srcDir, "app", "page.tsx")
+      : path.join(srcDir, "app", pathname.slice(1), "page.tsx");
   if (!fs.existsSync(pagePath)) {
     failures.push(`Navigation link ${href} has no matching page`);
   }

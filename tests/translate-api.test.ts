@@ -26,12 +26,13 @@ function post(body: unknown): Promise<Response> {
 }
 
 describe("translation request validation", () => {
-  it("accepts valid source, target, text and context flags", () => {
+  it("accepts valid source, target, text, context flags and an optional situation", () => {
     const result = parseTranslateRequest({
       source: "auto",
       target: "en",
       text: "  Bawo ni  ",
       includeContext: true,
+      situation: "  Checking on a relative who has been ill.  ",
     });
     assert.deepEqual(result, {
       ok: true,
@@ -40,6 +41,7 @@ describe("translation request validation", () => {
         target: "en",
         text: "Bawo ni",
         includeContext: true,
+        situation: "Checking on a relative who has been ill.",
       },
     });
   });
@@ -73,6 +75,24 @@ describe("translation request validation", () => {
         target: "en",
         text: "hi",
         includeContext: "yes",
+      }).ok,
+      false,
+    );
+    assert.equal(
+      parseTranslateRequest({
+        source: "yo",
+        target: "en",
+        text: "hi",
+        situation: 42,
+      }).ok,
+      false,
+    );
+    assert.equal(
+      parseTranslateRequest({
+        source: "yo",
+        target: "en",
+        text: "hi",
+        situation: "x".repeat(201),
       }).ok,
       false,
     );

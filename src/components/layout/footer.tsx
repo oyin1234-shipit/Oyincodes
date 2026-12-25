@@ -24,19 +24,30 @@ export function Footer() {
                 verbball
               </span>
             </Link>
+            <p className="tech-label text-coral-300">
+              {siteConfig.brand.byline}
+            </p>
             <p className="font-display text-2xl italic text-ivory-200/90">
               {siteConfig.brand.tagline}
             </p>
             <p className="max-w-xs text-sm leading-relaxed text-ivory-200/65">
               {siteConfig.footer.description}
             </p>
-            <Link
-              href="/translator"
-              className="link-underline tech-label text-coral-300 hover:text-coral-200"
-            >
-              Open the workspace
-              <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-            </Link>
+            <div className="flex flex-col gap-2.5">
+              <Link
+                href="/translator"
+                className="link-underline tech-label text-coral-300 hover:text-coral-200"
+              >
+                Open the workspace
+                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+              </Link>
+              <a
+                href={`mailto:${siteConfig.footer.supportEmail}`}
+                className="link-underline tech-label text-ivory-200/70 hover:text-ivory-100"
+              >
+                Contact support · {siteConfig.footer.supportEmail}
+              </a>
+            </div>
           </div>
 
           {FOOTER_GROUPS.map((group) => (

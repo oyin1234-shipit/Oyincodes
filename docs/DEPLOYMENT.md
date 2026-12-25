@@ -1,5 +1,11 @@
 # Deployment — verbball
 
+Vercel project: `oyincodes/verbball` → **https://verbball.vercel.app**
+(`GEMINI_API_KEY` Secret and `GEMINI_MODEL=gemini-3.5-flash-lite` Config set for
+Production and Preview). The GitHub ↔ Vercel auto-deploy connection is not
+configured yet; deploys are pushed manually with `vercel --prod --yes` after
+linking the renamed project.
+
 ## Prerequisites
 
 - Node.js **20/22 LTS recommended** (local development verified on 18.18.1)
@@ -49,7 +55,10 @@ storage and clipboard access behave reliably in production.
    text, translating, copying source/translation, clearing, and saving/unsaving/
    deleting private notes all work and persist in this browser's local storage.
 5. `/api/status` reports availability without exposing the key; `/api/translate`
-   returns real translations or truthful errors (no fabricated output).
+   returns real translations, live meaning breakdowns and truthful errors (no
+   fabricated output). The homepage's "Same words, different meaning" section
+   loads live interpretations for both situations of the selected expression.
+   `mailto:hello@verbball.com` appears in the FAQ and footer.
 6. Features requiring further external services remain clearly labelled and
    never produce simulated interpretations, transcripts, audio, metrics, prices
    or payments.

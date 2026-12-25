@@ -5,11 +5,23 @@ import {
   type SourceLanguageValue,
 } from "@/lib/schemas";
 
+export const MAX_SITUATION_CHARS = 200;
+
 export interface TranslateRequest {
   source: SourceLanguageValue;
   target: LanguageCode;
   text: string;
   includeContext: boolean;
+  /** Optional user-supplied situation that may change how an expression is read. */
+  situation?: string;
+}
+
+export interface MeaningBreakdown {
+  literal: string | null;
+  natural: string | null;
+  tone: string | null;
+  culturalContext: string | null;
+  alternative: string | null;
 }
 
 export interface TranslateResult {
@@ -18,6 +30,7 @@ export interface TranslateResult {
   target: LanguageCode;
   translation: string;
   contextNotes: string | null;
+  breakdown: MeaningBreakdown | null;
   confidence: "low" | "medium" | "high";
 }
 
@@ -42,6 +55,7 @@ export function parseTranslateRequest(input: unknown): TranslateValidation {
   const target = body.target;
   const text = body.text;
   const includeContext = body.includeContext;
+  const situation = body.situation;
 
   if (source !== "auto" && !isLanguageCode(source)) {
     return { ok: false, error: "Choose a valid source language or Auto-detect." };
@@ -64,6 +78,19 @@ export function parseTranslateRequest(input: unknown): TranslateValidation {
   if (includeContext !== undefined && typeof includeContext !== "boolean") {
     return { ok: false, error: "includeContext must be a boolean." };
   }
+  if (
+    situation !== undefined &&
+    situation !== null &&
+    (typeof situation !== "string" || situation.trim().length > MAX_SITUATION_CHARS)
+  ) {
+    return {
+      ok: false,
+      error: `Situation must be ${MAX_SITUATION_CHARS} characters or fewer.`,
+    };
+  }
+
+  const cleanSituation =
+    typeof situation === "string" && situation.trim() ? situation.trim() : undefined;
 
   return {
     ok: true,
@@ -72,6 +99,7 @@ export function parseTranslateRequest(input: unknown): TranslateValidation {
       target,
       text: text.trim(),
       includeContext: includeContext === true,
+      ...(cleanSituation ? { situation: cleanSituation } : {}),
     },
   };
 }

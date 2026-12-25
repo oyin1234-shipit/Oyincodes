@@ -76,13 +76,7 @@ export function Navbar() {
             })}
           </nav>
 
-          <div className="hidden items-center gap-5 lg:flex">
-            <Link
-              href="/login"
-              className="link-underline text-[13px] font-semibold text-navy-800 hover:text-cobalt-700"
-            >
-              {siteConfig.nav.login}
-            </Link>
+          <div className="hidden items-center lg:flex">
             <Link
               href="/translator"
               className={`${buttonStyles("primary", "sm")} !px-4 !py-2.5`}
@@ -138,15 +132,7 @@ export function Navbar() {
                   </span>
                 </Link>
               ))}
-              <div className="mt-3 flex flex-col gap-2 border-t border-navy-100 pt-4">
-                <Link
-                  href="/login"
-                  tabIndex={menuOpen ? 0 : -1}
-                  onClick={() => setMenuOpen(false)}
-                  className="rounded-md px-3 py-2.5 text-sm font-semibold text-navy-800 hover:bg-ivory-200"
-                >
-                  {siteConfig.nav.login}
-                </Link>
+              <div className="mt-3 border-t border-navy-100 pt-4">
                 <Link
                   href="/translator"
                   tabIndex={menuOpen ? 0 : -1}

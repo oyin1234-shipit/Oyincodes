@@ -5,14 +5,14 @@ import { describe, it } from "node:test";
 import { FOOTER_NAV, PRIMARY_NAV } from "@/lib/navigation";
 
 describe("Voice, image and conversation surfaces", () => {
-  it("exposes voice, image and conversation navigation", () => {
-    for (const href of ["/voice", "/image"]) {
+  it("keeps planned voice, image and conversation surfaces out of primary navigation but reachable in the footer", () => {
+    for (const href of ["/voice", "/image", "/conversation"]) {
+      assert.ok(!PRIMARY_NAV.some((item) => item.href === href));
       assert.ok(
-        PRIMARY_NAV.some((item) => item.href === href),
-        `${href} should be reachable from primary navigation`,
+        FOOTER_NAV.some((item) => item.href === href),
+        `${href} should be reachable from the footer`,
       );
     }
-    assert.ok(FOOTER_NAV.some((item) => item.href === "/conversation"));
   });
 
   it("shows static unavailable notices without requesting microphone or uploads", () => {

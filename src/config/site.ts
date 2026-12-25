@@ -1,77 +1,80 @@
 /**
  * Site content configuration — edit copy here without touching components.
- * Honesty rule: no fabricated testimonials, partner logos, metrics or prices.
- * Browser-only build: no backend routes, no API keys, no simulated AI output.
+ * Honesty rule: no fabricated testimonials, partner logos, metrics, prices or
+ * hardcoded translations. Interpretations come only from /api/translate.
  */
 export const siteConfig = {
   brand: {
     name: "verbball",
+    byline: "Verbball by Oyincodes",
     tagline: "African Languages. Understood.",
     description:
-      "Context-aware African language intelligence. Translate with culture, register and meaning — never invented answers.",
+      "Explore the meaning behind Yoruba, Igbo, Hausa and Nigerian Pidgin expressions — tone, context and the meaning behind everyday words.",
   },
   nav: {
     cta: "Open Translator",
-    login: "Log in",
   },
   hero: {
-    eyebrow: "01 / CONTEXT-AWARE LANGUAGE INTELLIGENCE",
+    eyebrow: "CONTEXT-AWARE AFRICAN LANGUAGE INTELLIGENCE",
     title: "African languages,",
     titleAccent: "understood in context.",
     description:
-      "A workspace built for Yoruba, Igbo, Hausa, Nigerian Pidgin and English — designed around meaning, register and cultural nuance, with uncertainty stated honestly.",
-    primaryCta: "Open Translator",
-    secondaryCta: "Explore the platform",
-    meta: "Live server translation · Local drafts & notes · Key stays server-side",
+      "Explore the meaning behind everyday expressions, slang and proverbs. Discover how tone, culture and context can change what words really mean.",
+    primaryCta: "Explore Verbball",
+    secondaryCta: "See how it works",
   },
-  coverage: {
-    eyebrow: "INITIAL LANGUAGE MATRIX",
-    note: "Quality is reviewed per language pair with competent speakers; no pair is claimed accurate by default.",
-  },
-  problem: {
-    eyebrow: "02 / THE PROBLEM",
-    title: "Literal translation loses what people actually mean.",
+  context: {
+    eyebrow: "01 / SAME WORDS, DIFFERENT MEANING",
+    title: "Meaning moves with the situation.",
     description:
-      "African expressions carry social register, idiom and shared history. A word-for-word engine can return grammatically tidy text that is wrong in the room.",
-    signals: [
-      { code: "REGISTER", label: "Who is speaking to whom" },
-      { code: "IDIOM", label: "Meaning beyond the words" },
-      { code: "UNCERTAINTY", label: "Flagged, never guessed" },
+      "Pick an expression and compare two situations. The literal wording stays the same; the interpretation changes with context.",
+    disclaimer: "Live machine interpretation · Not speaker-reviewed",
+  },
+  understand: {
+    eyebrow: "02 / WHAT VERBBALL HELPS YOU UNDERSTAND",
+    title: "Beyond the dictionary definition.",
+    items: [
+      {
+        title: "Meaning beyond words",
+        body: "Idioms and expressions that cannot be translated naturally word for word.",
+      },
+      {
+        title: "Tone and intention",
+        body: "Whether an expression sounds playful, affectionate, sarcastic, respectful, formal or direct.",
+      },
+      {
+        title: "Cultural context",
+        body: "How setting, relationship and shared references shape what someone means.",
+      },
     ],
   },
-  features: {
-    eyebrow: "03 / PLATFORM CAPABILITIES",
-    title: "One platform, built for real speech.",
-    description:
-      "Every surface is designed with the same editorial clarity. Live text translation runs through a server-side API; interpretation and speech require further services — no placeholder output is shown.",
+  coverage: {
+    eyebrow: "03 / LANGUAGES",
+    note: "Live text translation is available for these five languages. Quality varies by pair and situation; interpretations are machine-generated and not speaker-reviewed.",
   },
-  technical: {
-    eyebrow: "04 / FRONTEND ARCHITECTURE",
-    title: "Runs in your browser. Secrets stay on the server.",
-    description:
-      "Static pages call a minimal server route for live translation; the API key stays in server-side environment variables and never reaches the browser. Drafts and private notes are stored in local storage.",
-    code: `LOCAL STORAGE / THIS BROWSER ONLY
-
-{
-  "verbball.translator_draft.v1": {
-    "source": "yo",
-    "target": "en",
-    "text": "…",
-    "include_context": false
+  howItWorks: {
+    eyebrow: "04 / HOW IT WORKS",
+    title: "Three steps from words to meaning.",
+    steps: [
+      {
+        title: "Choose your languages",
+        body: "Pick a source language or let the server detect it, then choose what to read in.",
+      },
+      {
+        title: "Enter or explore an expression",
+        body: "Type your own text or start from a sample expression in the workspace.",
+      },
+      {
+        title: "Understand its meaning and context",
+        body: "Read the translation alongside literal meaning, tone and cultural context.",
+      },
+    ],
   },
-  "verbball.local_notes.v1": [
-    { "source_text": "…", "comment": "…", "rating": 5 }
-  ]
-}
-
-// /api/translate · /api/status · No client keys · No fabricated output`,
-    footer: "Static frontend · Server-side key · Local-first drafts",
-  },
-  plans: {
-    eyebrow: "05 / ACCESS",
-    title: "Free to start, room to grow.",
+  roadmap: {
+    eyebrow: "05 / PLANNED, NOT YET AVAILABLE",
+    title: "Where Verbball is heading.",
     description:
-      "Essential translation is intended to stay accessible to everyone. Prices and numeric limits are configured by the service operator — never hardcoded in this interface.",
+      "These ideas are part of the product vision. They are listed as future concepts, not working controls.",
   },
   faqs: {
     eyebrow: "06 / QUESTIONS",
@@ -81,11 +84,30 @@ export const siteConfig = {
     eyebrow: "07 / GET STARTED",
     title: "Understand the meaning, not just the words.",
     description:
-      "Translate text, set a language pair and save private notes in the translator workspace.",
+      "Translate an expression, compare it in context, and keep private notes in this browser.",
   },
   footer: {
     description:
       "African languages, understood with context, culture and meaning. Built for the way people actually speak.",
     statusLine: "Live server translation · Server-side key · Local drafts & notes",
+    supportEmail: "hello@verbball.com",
+  },
+  /** Local-storage contract kept for documentation and automated checks. */
+  technical: {
+    code: `LOCAL STORAGE / THIS BROWSER ONLY
+
+{
+  "verbball.translator_draft.v1": {
+    "source": "yo",
+    "target": "en",
+    "text": "…",
+    "includeContext": true
+  },
+  "verbball.local_notes.v1": [
+    { "source_text": "…", "comment": "…", "rating": 5 }
+  ]
+}
+
+// /api/translate · /api/status · No client keys · No fabricated output`,
   },
 } as const;

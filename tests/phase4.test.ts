@@ -20,8 +20,9 @@ describe("Phase 4 plan configuration", () => {
     }
   });
 
-  it("exposes pricing and checkout pages in navigation", () => {
-    assert.ok(PRIMARY_NAV.some((item) => item.href === "/pricing"));
+  it("keeps pricing and checkout out of primary navigation but reachable in the footer", () => {
+    assert.ok(!PRIMARY_NAV.some((item) => item.href === "/pricing"));
+    assert.ok(FOOTER_NAV.some((item) => item.href === "/pricing"));
     assert.ok(FOOTER_NAV.some((item) => item.href === "/checkout"));
     const hrefs = FOOTER_NAV.map((item) => item.href);
     assert.equal(new Set(hrefs).size, hrefs.length, "navigation links are unique");

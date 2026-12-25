@@ -6,7 +6,6 @@ import {
   Check,
   Copy,
   Eraser,
-  Headphones,
   Loader2,
   MessageSquareHeart,
   Sparkles,
@@ -18,6 +17,7 @@ import {
   LanguageSelect,
   type SourceLanguageValue,
 } from "@/components/features/language-select";
+import { MeaningBreakdown } from "@/components/features/meaning-breakdown";
 import { useLocalNotes } from "@/hooks/use-local-notes";
 import {
   DEFAULT_DRAFT,
@@ -41,6 +41,17 @@ interface TranslationPanelProps {
   initialTarget?: LanguageCode;
   compact?: boolean;
 }
+
+/** Source expressions only — interpretations always come from the live API. */
+const EXAMPLE_EXPRESSIONS: readonly {
+  source: LanguageCode;
+  label: string;
+  text: string;
+}[] = [
+  { source: "yo", label: "Yoruba · Bawo ni", text: "Bawo ni" },
+  { source: "pcm", label: "Pidgin · How you dey?", text: "How you dey?" },
+  { source: "ha", label: "Hausa · Sannu", text: "Sannu" },
+] as const;
 
 export function TranslationPanel({
   initialSource = DEFAULT_DRAFT.source as LanguageCode,
@@ -110,12 +121,38 @@ export function TranslationPanel({
   }
 
   function handleSourceChange(value: SourceLanguageValue) {
+    if (value === target) {
+      setNotice({
+        tone: "info",
+        title: "Choose a different source language",
+        body: "Source and target languages must differ.",
+      });
+      return;
+    }
     setSource(value);
+    setNotice(null);
     invalidateResult();
   }
 
   function handleTargetChange(value: LanguageCode) {
+    if (value === source) {
+      setNotice({
+        tone: "info",
+        title: "Choose a different target language",
+        body: "Source and target languages must differ.",
+      });
+      return;
+    }
     setTarget(value);
+    setNotice(null);
+    invalidateResult();
+  }
+
+  function handleExample(example: (typeof EXAMPLE_EXPRESSIONS)[number]) {
+    setSource(example.source);
+    setTarget("en");
+    setText(example.text);
+    setNotice(null);
     invalidateResult();
   }
 
@@ -256,6 +293,7 @@ export function TranslationPanel({
             value={source}
             onChange={handleSourceChange}
             allowAutoDetect
+            exclude={target}
           />
           <button
             type="button"
@@ -275,7 +313,22 @@ export function TranslationPanel({
             label="To"
             value={target}
             onChange={handleTargetChange}
+            exclude={source === "auto" ? undefined : source}
           />
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <span className="tech-label text-muted/75">TRY AN EXPRESSION</span>
+          {EXAMPLE_EXPRESSIONS.map((example) => (
+            <button
+              key={example.text}
+              type="button"
+              onClick={() => handleExample(example)}
+              className="rounded border border-navy-200 bg-ivory-50 px-2.5 py-1.5 text-xs font-medium text-navy-800 transition-colors hover:border-cobalt-400 hover:text-cobalt-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-500"
+            >
+              {example.label}
+            </button>
+          ))}
         </div>
 
         {source === "auto" ? (
@@ -389,14 +442,7 @@ export function TranslationPanel({
                   <p className="whitespace-pre-wrap font-body text-lg leading-relaxed text-navy-900">
                     {result.translation}
                   </p>
-                  {result.contextNotes ? (
-                    <div className="border-t border-navy-100 pt-3">
-                      <p className="tech-label text-coral-600">Context note</p>
-                      <p className="mt-1 text-xs leading-relaxed text-muted">
-                        {result.contextNotes}
-                      </p>
-                    </div>
-                  ) : null}
+                  <MeaningBreakdown result={result} className="mt-2" />
                 </div>
               ) : serviceStatus === "ready" ? (
                 <>
@@ -461,15 +507,6 @@ export function TranslationPanel({
                   {copiedTranslation ? "Copied" : "Copy translation"}
                 </Button>
               ) : null}
-              <Button
-                variant="outline"
-                size="sm"
-                disabled
-                title="Text-to-speech requires an external speech service"
-              >
-                <Headphones className="h-3.5 w-3.5" aria-hidden="true" />
-                Listen
-              </Button>
               <Button
                 variant="outline"
                 size="sm"
@@ -564,13 +601,13 @@ export function TranslationPanel({
           tone="info"
           title={
             serviceStatus === "ready"
-              ? "Server-side translation connected"
+              ? "Live interpretation, no invented answers"
               : "External translation API required"
           }
           className="mt-5"
         >
           {serviceStatus === "ready"
-            ? "Live text translation and auto-detect run through the server route; the API key never reaches the browser. Drafts and private notes stay in local storage, and speech playback still requires a speech service."
+            ? "Text translation, auto-detect and the meaning breakdown run through the server. Your draft and private notes stay in this browser; speech playback is not available yet."
             : "Configure GEMINI_API_KEY on the server to enable live translation and language detection. Your draft and notes stay in local storage; no placeholder translations are displayed."}
         </Alert>
 
@@ -585,7 +622,7 @@ export function TranslationPanel({
               }}
               className="h-4 w-4 rounded border-navy-300 accent-cobalt-500"
             />
-            Include cultural context notes
+            Include meaning &amp; context breakdown
           </label>
           <div className="flex flex-wrap items-center gap-3">
             <span

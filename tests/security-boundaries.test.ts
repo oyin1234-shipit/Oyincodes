@@ -85,8 +85,10 @@ describe("server-backed frontend safety boundaries", () => {
     assert.equal(pages.length, 16);
     const nav = new Set([
       "/",
-      ...[...PRIMARY_NAV, ...FOOTER_NAV].map((item) => item.href),
-      ...FOOTER_GROUPS.flatMap((group) => group.items.map((item) => item.href)),
+      ...[...PRIMARY_NAV, ...FOOTER_NAV].map((item) => item.href.split("#")[0]),
+      ...FOOTER_GROUPS.flatMap((group) =>
+        group.items.map((item) => item.href.split("#")[0]),
+      ),
     ]);
     for (const page of pages) {
       const route = path.relative(path.join(root, "src", "app"), page)

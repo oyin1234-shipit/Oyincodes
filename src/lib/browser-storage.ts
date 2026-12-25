@@ -21,7 +21,7 @@ export const DEFAULT_DRAFT: TranslatorDraft = {
   source: "yo",
   target: "en",
   text: "",
-  includeContext: false,
+  includeContext: true,
 };
 
 function isLanguageCode(value: unknown): value is LanguageCode {

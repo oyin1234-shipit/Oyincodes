@@ -9,7 +9,7 @@ the API routes run on the Node runtime.
 | Route | Purpose |
 | --- | --- |
 | `GET /api/status` | Reports `{ translation: { available: boolean } }` from `Boolean(process.env.GEMINI_API_KEY)`. Never exposes the key or model credentials. |
-| `POST /api/translate` | Validates `{ source, target, text, includeContext }`, calls Gemini via `src/server/gemini.ts`, returns structured `{ source, detected, target, translation, contextNotes, confidence }` or a truthful error (400 / 429 / 502 / 503). |
+| `POST /api/translate` | Validates `{ source, target, text, includeContext, situation? }`, calls Gemini via `src/server/gemini.ts`, returns `{ source, detected, target, translation, contextNotes, breakdown, confidence }` or a truthful error (400 / 429 / 502 / 503). `breakdown` contains live `literal`, `natural`, `tone`, `culturalContext` and `alternative` fields when context is requested; `situation` (≤ 200 chars) lets the UI compare one expression across two scenarios without hardcoding interpretations. |
 
 Secrets live only in **gitignored `.env.local`** (`GEMINI_API_KEY`, optional
 `GEMINI_MODEL`, default `gemini-3.5-flash-lite`). `.env.example` is the
@@ -44,10 +44,13 @@ such in the UI. Nothing is mocked or simulated:
   output, timeouts, source-language detection and honest confidence notes.
 - `src/lib/translate-validation.ts` — shared request/result types and validation.
 - `src/components/layout/` — `Navbar`, `Footer`, `BrandMark` ("The Thread").
-- `src/components/features/` — `TranslationPanel` (selectors, rotated swap dial,
-  live Translate/copy/loading/error/result states, local draft & notes),
-  `LanguageSelect`, `PlannedFeature`, `UnavailablePanel`, `EmptyState` and all
-  route views.
+- `src/components/features/` — `TranslationPanel` (selectors with invalid-pair
+  prevention, rotated swap dial, example expression prompts, live
+  Translate/copy/loading/error/result states, local draft & notes),
+  `ContextExamples` (live two-scenario comparison), `MeaningBreakdown`
+  (ruled editorial display of live literal/natural/tone/context/alternative
+  fields), `LanguageSelect`, `PlannedFeature`, `UnavailablePanel`, `EmptyState`
+  and all route views.
 - `src/components/ui/` — token-driven `Button`, `Card`, `Badge`, `Alert`,
   `Container`, `SectionHeading`.
 - `src/components/effects/` — server-rendered `Reveal`, `Stagger` and optional
@@ -66,12 +69,17 @@ such in the UI. Nothing is mocked or simulated:
   `ivory`, `coral` scales plus `sans`, `body`, `display` and `mono` fonts.
 - `src/config/design.ts` — switch for atmospheric effects and reveal motion.
   Atmospheric glows and gradients are off by default.
-- `src/config/site.ts` — centralized copy for hero, coverage, problem,
-  capabilities, architecture, plans, FAQ and CTA.
+- `src/config/site.ts` — centralized copy for hero, context comparison,
+  understanding pillars, languages, how it works, roadmap, FAQ, support email
+  and CTA.
 
-Honesty rule: fabricated testimonials, partner logos, metrics and prices are
-intentionally omitted. The language index, architecture schema and truthful
-unavailable panels occupy those slots instead.
+Navigation: `PRIMARY_NAV` is intentionally slim (Translator, Slang, Proverbs,
+How it works, FAQ); all 16 UI pages remain reachable via `FOOTER_GROUPS` and
+the homepage roadmap.
+
+Honesty rule: fabricated testimonials, partner logos, metrics, prices and
+hardcoded translations are intentionally omitted. Every interpretation shown
+on the homepage is fetched live and labelled as unreviewed machine output.
 
 ## Language quality principles
 

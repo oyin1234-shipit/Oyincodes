@@ -18,14 +18,20 @@ browser.
   `src/components/layout/brand-mark.tsx`, `src/app/icon.svg` and generated
   `src/app/favicon.ico`; three concepts were explored before selecting The
   Thread for legibility at favicon and app-icon scale.
-- Homepage redesigned as an editorial composition: hero + real translator
-  workspace, typographic language index, navy context band, numbered capability
-  index, truthful architecture block, principles, qualitative plan table, FAQ
-  and closing CTA. No demo translator, sample translations or fake interactions.
+- Homepage refined against the frontend critique brief: clear hero and CTA
+  hierarchy, prominent live translator workspace, "Same words, different
+  meaning" live comparison, three understanding pillars, typographic language
+  index, three-step How it works, restrained clearly-labelled roadmap, FAQ and
+  closing CTA. Pricing/account UI and dead controls removed from the homepage;
+  all 16 routes remain reachable from the footer. Contact support:
+  `hello@verbball.com` (FAQ and footer).
 - **Live translation:** `POST /api/translate` validates input and calls Gemini
   (`gemini-3.5-flash-lite` by default) using `GEMINI_API_KEY` from `.env.local`.
-  Returns translation, detected source, optional context notes and confidence.
-  `GET /api/status` exposes only configuration state.
+  Returns translation, detected source, optional context notes, an optional
+  structured `breakdown` (literal, natural, tone, cultural context, alternative)
+  and confidence. An optional `situation` field (≤ 200 chars) lets the signature
+  comparison section show how context changes one expression's meaning without
+  any hardcoded translations. `GET /api/status` exposes only configuration state.
 - Translator workspace: interactive language selectors with native script names,
   180° animated swap dial, local draft persistence, character counter,
   copy-source and copy-translation states, clear reset, private local note

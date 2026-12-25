@@ -6,12 +6,17 @@ for live AI translation.
 
 Initial languages: Yoruba, Igbo, Hausa, Nigerian Pidgin and English.
 
-> **Current status:** Live text translation and auto-detect run through
-> `/api/translate`, which calls Gemini using `GEMINI_API_KEY` from gitignored
-> `.env.local`. The key never enters the browser bundle. Drafts and private
-> notes still persist in browser local storage. Slang/proverb interpretation,
-> pronunciation, speech, OCR, conversation, accounts, billing and admin
-> analytics remain explicitly labelled unavailable — none are simulated. See
+> **Current status:** Live text translation, auto-detect and a structured
+> meaning breakdown (literal meaning, natural meaning, tone, cultural context,
+> alternative interpretation) run through `/api/translate`, which calls Gemini
+> using `GEMINI_API_KEY` from gitignored `.env.local`. The key never enters the
+> browser bundle. Drafts and private notes persist in browser local storage.
+> The "Same words, different meaning" section compares live interpretations of
+> one expression in two situations — no translations are hardcoded.
+> Slang/proverb interpretation, pronunciation, speech, OCR, conversation,
+> accounts, billing and admin analytics remain explicitly labelled unavailable
+> — none are simulated. Contact support: **hello@verbball.com**.
+> Production: **https://verbball.vercel.app**. See
 > [`docs/PROGRESS.md`](docs/PROGRESS.md) for full status.
 
 ## Requirements
