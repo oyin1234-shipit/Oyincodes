@@ -5,7 +5,8 @@ Vercel project: `oyincodes/verbball` → **https://verbball.com**
 `GEMINI_API_KEY` Secret and `GEMINI_MODEL=gemini-3.5-flash-lite` Config are set
 for Production and Preview. DNS for `verbball.com` is managed by Vercel
 (`ns1.vercel-dns.com`, `ns2.vercel-dns.com`) with SSL certificates issued for
-both apex and `www`. The GitHub ↔ Vercel auto-deploy connection is not
+both apex and `www`. `www.verbball.com` permanently redirects (308, preserving
+path and query) to `https://verbball.com`, the primary domain. The GitHub ↔ Vercel auto-deploy connection is not
 configured yet; deploys are pushed manually with `vercel --prod --yes` after
 linking the renamed project.
 

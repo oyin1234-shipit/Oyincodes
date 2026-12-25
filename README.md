@@ -16,8 +16,8 @@ Initial languages: Yoruba, Igbo, Hausa, Nigerian Pidgin and English.
 > Slang/proverb interpretation, pronunciation, speech, OCR, conversation,
 > accounts, billing and admin analytics remain explicitly labelled unavailable
 > — none are simulated. Contact support: **hello@verbball.com**.
-> Production: **https://verbball.com** (also `www.verbball.com` and
-> `verbball.vercel.app`). See
+> Production: **https://verbball.com** (primary; `www.verbball.com` 308-redirects
+> to it, and `verbball.vercel.app` also serves the app). See
 > [`docs/PROGRESS.md`](docs/PROGRESS.md) for full status.
 
 ## Requirements
