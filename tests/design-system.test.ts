@@ -57,6 +57,16 @@ describe("Editorial Atlas design system", () => {
     }
   });
 
+  it("keeps planned-feature roadmap off the homepage and shows support contact", () => {
+    const page = fs.readFileSync(path.join(root, "src", "app", "page.tsx"), "utf8");
+    assert.doesNotMatch(
+      page,
+      /id="roadmap"|siteConfig\.roadmap|PLANNED, NOT YET AVAILABLE/,
+    );
+    assert.match(page, /siteConfig\.footer\.supportEmail/);
+    assert.equal(siteConfig.footer.supportEmail, "hello@verbball.com");
+  });
+
   it("keeps reusable reveal primitives server-renderable", () => {
     const source = fs.readFileSync(
       path.join(root, "src", "components", "effects", "reveal.tsx"),

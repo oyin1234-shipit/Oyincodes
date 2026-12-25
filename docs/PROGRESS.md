@@ -21,8 +21,10 @@ browser.
 - Homepage refined against the frontend critique brief: clear hero and CTA
   hierarchy, prominent live translator workspace, "Same words, different
   meaning" live comparison, three understanding pillars, typographic language
-  index, three-step How it works, restrained clearly-labelled roadmap, FAQ and
-  closing CTA. Pricing/account UI and dead controls removed from the homepage;
+  index, three-step How it works, FAQ and closing CTA. The planned-features
+  roadmap is not shown on the homepage; planned routes stay reachable from the
+  footer and clearly labelled unavailable. Pricing/account UI and dead controls
+  removed from the homepage;
   all 16 routes remain reachable from the footer. Contact support:
   `hello@verbball.com` (FAQ and footer).
 - **Live translation:** `POST /api/translate` validates input and calls Gemini

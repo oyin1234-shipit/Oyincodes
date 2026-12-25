@@ -3,13 +3,8 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
-  Camera,
   Compass,
-  HeartHandshake,
-  Languages,
   MessageCircle,
-  Mic,
-  Volume2,
 } from "lucide-react";
 import { Reveal } from "@/components/effects/reveal";
 import { buttonStyles } from "@/components/ui/button";
@@ -24,39 +19,6 @@ const UNDERSTAND_ITEMS = [
   { ...siteConfig.understand.items[0], icon: BookOpen },
   { ...siteConfig.understand.items[1], icon: MessageCircle },
   { ...siteConfig.understand.items[2], icon: Compass },
-] as const;
-
-const ROADMAP = [
-  {
-    title: "Voice experiences",
-    description: "Speech input and playback once verified speech services are connected.",
-    icon: Mic,
-    href: "/voice",
-  },
-  {
-    title: "Pronunciation support",
-    description: "Approximate pronunciation guidance, clearly labelled as such.",
-    icon: Volume2,
-    href: "/pronunciation",
-  },
-  {
-    title: "Image-based exploration",
-    description: "Read text from signs or menus, then explore what it means.",
-    icon: Camera,
-    href: "/image",
-  },
-  {
-    title: "Conversation assistance",
-    description: "Follow original and translated messages side by side.",
-    icon: HeartHandshake,
-    href: "/conversation",
-  },
-  {
-    title: "Personal collections",
-    description: "Keep expressions you want to return to, starting with local notes.",
-    icon: Languages,
-    href: "/saved",
-  },
 ] as const;
 
 const FAQS = [
@@ -309,64 +271,10 @@ export default function LandingPage() {
         </Container>
       </section>
 
-      {/* Roadmap — restrained, clearly separated from live experiences */}
-      <section
-        id="roadmap"
-        className="scroll-mt-20 bg-ivory-50 py-20 sm:py-24"
-      >
-        <Container>
-          <div className="grid gap-6 lg:grid-cols-[1fr_0.8fr] lg:items-end">
-            <div>
-              <p className="tech-label text-cobalt-600">
-                {siteConfig.roadmap.eyebrow}
-              </p>
-              <h2 className="mt-4 text-3xl font-bold leading-[1.1] tracking-[-0.04em] text-navy-900 sm:text-4xl">
-                {siteConfig.roadmap.title}
-              </h2>
-            </div>
-            <p className="max-w-md text-sm leading-relaxed text-muted">
-              {siteConfig.roadmap.description}
-            </p>
-          </div>
-
-          <ul className="mt-10 border-t border-navy-200">
-            {ROADMAP.map((item) => {
-              const Icon = item.icon;
-              return (
-                <li key={item.title} className="border-b border-navy-100">
-                  <Link
-                    href={item.href}
-                    className="group grid gap-3 py-5 transition-colors hover:bg-ivory-100 sm:grid-cols-[2rem_1fr_auto] sm:items-center sm:gap-6 sm:px-3"
-                  >
-                    <Icon
-                      className="h-4 w-4 text-muted transition-colors group-hover:text-cobalt-600"
-                      aria-hidden="true"
-                    />
-                    <div className="min-w-0">
-                      <h3 className="text-base font-bold text-navy-900">
-                        {item.title}
-                      </h3>
-                      <p className="mt-1 text-sm text-muted">{item.description}</p>
-                    </div>
-                    <span className="tech-label flex items-center gap-2 text-coral-600">
-                      Planned
-                      <ArrowUpRight
-                        className="h-3.5 w-3.5 text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-cobalt-600"
-                        aria-hidden="true"
-                      />
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </Container>
-      </section>
-
       {/* FAQ */}
       <section
         id="faq"
-        className="scroll-mt-20 border-t border-navy-100 bg-canvas py-20 sm:py-28"
+        className="scroll-mt-20 bg-canvas py-20 sm:py-28"
       >
         <Container className="max-w-3xl">
           <SectionHeading

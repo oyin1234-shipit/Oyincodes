@@ -70,18 +70,12 @@ export const siteConfig = {
       },
     ],
   },
-  roadmap: {
-    eyebrow: "05 / PLANNED, NOT YET AVAILABLE",
-    title: "Where Verbball is heading.",
-    description:
-      "These ideas are part of the product vision. They are listed as future concepts, not working controls.",
-  },
   faqs: {
-    eyebrow: "06 / QUESTIONS",
+    eyebrow: "05 / QUESTIONS",
     title: "Clear answers, no inflated claims.",
   },
   cta: {
-    eyebrow: "07 / GET STARTED",
+    eyebrow: "06 / GET STARTED",
     title: "Understand the meaning, not just the words.",
     description:
       "Translate an expression, compare it in context, and keep private notes in this browser.",

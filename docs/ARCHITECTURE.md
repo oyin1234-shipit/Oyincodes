@@ -70,12 +70,12 @@ such in the UI. Nothing is mocked or simulated:
 - `src/config/design.ts` — switch for atmospheric effects and reveal motion.
   Atmospheric glows and gradients are off by default.
 - `src/config/site.ts` — centralized copy for hero, context comparison,
-  understanding pillars, languages, how it works, roadmap, FAQ, support email
-  and CTA.
+  understanding pillars, languages, how it works, FAQ, support email and CTA.
+  Planned features are intentionally kept off the homepage so visitors see only
+  live, usable experiences.
 
 Navigation: `PRIMARY_NAV` is intentionally slim (Translator, Slang, Proverbs,
-How it works, FAQ); all 16 UI pages remain reachable via `FOOTER_GROUPS` and
-the homepage roadmap.
+How it works, FAQ); all 16 UI pages remain reachable via `FOOTER_GROUPS`.
 
 Honesty rule: fabricated testimonials, partner logos, metrics, prices and
 hardcoded translations are intentionally omitted. Every interpretation shown
