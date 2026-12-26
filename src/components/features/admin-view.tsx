@@ -65,7 +65,7 @@ const ADMIN_AREAS = [
     title: "System configuration",
     icon: Settings2,
     description:
-      "Provider selection, timeouts and feature flags controlled by the external service. Secrets always remain outside the frontend.",
+      "Provider selection, timeouts and feature flags configured on the server. Secrets always remain outside the frontend.",
   },
 ] as const;
 
@@ -83,7 +83,7 @@ export function AdminView() {
       <div className="mt-6 max-w-3xl">
         <Badge tone="coral" className="gap-1.5">
           <Clock className="h-3 w-3" aria-hidden="true" />
-          UI ready · External backend required
+          Not available yet
         </Badge>
         <h1 className="mt-5 text-4xl font-bold leading-[1.08] tracking-[-0.04em] text-navy-900 sm:text-5xl">
           Admin Dashboard
@@ -101,7 +101,7 @@ export function AdminView() {
             title="Admin analytics and controls are not connected yet"
             description="There is no admin authentication, metrics database or AI cost reporting backend. No user counts, request volumes, ratings, charts or expenditure figures are displayed or invented."
             details={[
-              "Admin-only access enforced by the external service with role checks",
+              "Admin-only access enforced on the server with role checks",
               "Real usage, feedback and error metrics from connected storage",
               "Verified provider cost reporting and plan configuration",
             ]}

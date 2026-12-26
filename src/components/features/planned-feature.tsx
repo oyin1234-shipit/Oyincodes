@@ -56,8 +56,7 @@ export function PlannedFeature({
 
         <Alert tone="info" title="Not yet available" className="mt-6">
           This page is part of the planned product roadmap. No interactive
-          feature is presented here until its external service is connected and
-          tested.
+          feature is presented here until it is built and tested.
         </Alert>
 
         <div className="mt-6 flex flex-wrap gap-3">

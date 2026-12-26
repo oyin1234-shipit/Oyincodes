@@ -46,8 +46,8 @@ export function AuthForm({ mode }: AuthFormProps) {
         <Card className="mt-8 p-6 sm:p-8">
           <div className="space-y-5">
             <UnavailablePanel
-              title="Accounts are not available in this browser-only build"
-              description="Authentication and user management require an external backend. This form is a preview of the interface; no credentials are collected, stored or sent."
+              title="Accounts are not available yet"
+              description="This form previews the interface only; no credentials are collected, stored or sent."
               details={[
                 "Email and password authentication",
                 "Google sign-in",
@@ -197,8 +197,8 @@ export function AuthForm({ mode }: AuthFormProps) {
 
         <Alert tone="info" title="Using verbball without an account" className="mt-6">
           Your translator draft and private notes stay in this browser&apos;s
-          local storage. Live translation, synced history and subscriptions
-          require an external API or backend. No usage limits or subscription
+          local storage. Live translation is available now; synced history and
+          subscriptions are not available yet. No usage limits or subscription
           prices are shown until those systems are implemented.
         </Alert>
 

@@ -4,7 +4,7 @@ import { PronunciationView } from "@/components/features/pronunciation-view";
 export const metadata: Metadata = {
   title: "Pronunciation Guidance",
   description:
-    "Planned phonetic guidance and audio support for supported African languages. Requires an external speech service.",
+    "Planned phonetic guidance and audio support for supported African languages.",
 };
 
 export default function PronunciationPage() {

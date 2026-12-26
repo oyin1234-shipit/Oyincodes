@@ -63,15 +63,15 @@ export function PricingView() {
         </h1>
         <p className="mt-3 text-base leading-relaxed text-muted">
           Compare the planned Free and Premium capabilities. Prices, allowances
-          and checkout require an external billing integration — no prices or
-          numeric limits are hardcoded in this interface.
+          and checkout are not available yet — no prices or numeric limits are
+          hardcoded in this interface.
         </p>
       </div>
 
       <div className="mt-8 space-y-6">
         <UnavailablePanel
           title="Plans, limits and checkout are not active yet"
-          description="Plan pricing, usage enforcement and payment checkout require an external backend. This page previews the interface only; no price, allowance or payment is presented or collected."
+          description="Plan pricing, usage enforcement and payment checkout are not available yet. This page previews the interface only; no price, allowance or payment is presented or collected."
           details={[
             "Prices and allowances configured by the service operator",
             "Server-side usage enforcement",
@@ -168,8 +168,8 @@ export function PricingView() {
           </div>
         </Card>
 
-        <Alert tone="info" title="Secure payments require an external provider">
-          When billing is connected, checkout will be handled by the payment
+        <Alert tone="info" title="Secure payments are not available yet">
+          When billing is available, checkout will be handled by the payment
           provider; verbball never collects card details in this browser build.
           This page never simulates a purchase.
         </Alert>

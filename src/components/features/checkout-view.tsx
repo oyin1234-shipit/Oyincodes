@@ -18,7 +18,7 @@ import { UnavailablePanel } from "@/components/features/pending-service";
 
 const CHECKOUT_STEPS = [
   "An authenticated service creates a checkout session using the operator-configured price.",
-  "Payment is completed on the external payment provider; verbball never collects or stores card details.",
+  "Payment is completed through the payment provider; verbball never collects or stores card details.",
   "A signature-verified webhook confirms the transaction and updates the subscription.",
   "Usage enforcement applies the new allowance, with free-plan fallback on expiry or cancellation.",
 ] as const;
@@ -51,8 +51,8 @@ export function CheckoutView() {
       <div className="mt-8">
         <div className="space-y-6">
           <UnavailablePanel
-            title="Checkout is not active in this browser-only build"
-            description="Billing configuration, checkout sessions and verified payment webhooks require an external backend. No checkout session is created and no simulated purchase can be completed here."
+            title="Checkout is not active yet"
+            description="Billing configuration, checkout sessions and verified payment confirmations are not available yet. No checkout session is created and no simulated purchase can be completed here."
             details={[
               "Prices and subscription terms are operator-configured",
               "Checkout is initiated only by an authenticated service",
@@ -85,13 +85,13 @@ export function CheckoutView() {
                 <div className="flex items-center justify-between gap-4">
                   <dt className="text-muted">Payment provider</dt>
                   <dd className="font-medium text-navy-900">
-                    External (planned)
+                    Planned
                   </dd>
                 </div>
               </dl>
               <p className="mt-5 text-xs leading-relaxed text-muted">
-                Amounts and allowances come from external configuration when
-                billing launches; they are never hardcoded in the frontend.
+                Amounts and allowances are configured when billing launches;
+                they are never hardcoded in the frontend.
               </p>
             </Card>
 

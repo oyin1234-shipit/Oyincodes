@@ -269,10 +269,10 @@ export function TranslationPanel({
 
   const serviceLabel =
     serviceStatus === "ready"
-      ? "Live server API"
+      ? "Live translation"
       : serviceStatus === "checking"
         ? "Checking service"
-        : "External API required";
+        : "Unavailable right now";
 
   return (
     <div className="overflow-hidden rounded-lg border border-navy-200 bg-surface shadow-subtle">
@@ -334,8 +334,8 @@ export function TranslationPanel({
         {source === "auto" ? (
           <p className="mt-3 text-xs text-muted">
             {serviceStatus === "ready"
-              ? "Auto-detect runs on the server translation API; the detected language is shown with the result."
-              : "Auto-detect is a draft preference. Language detection requires an external translation API; it is not performed in this browser build."}
+              ? "Auto-detect runs on the translation service; the detected language is shown with the result."
+              : "Auto-detect is a draft preference right now. Language detection is not performed in this browser."}
           </p>
         ) : null}
 
@@ -396,10 +396,10 @@ export function TranslationPanel({
                 }`}
               >
                 {serviceStatus === "ready"
-                  ? "Server API connected"
+                  ? "Translation ready"
                   : serviceStatus === "checking"
                     ? "Checking service"
-                    : "API not connected"}
+                    : "Service unavailable"}
               </span>
             </div>
             <div
@@ -420,7 +420,7 @@ export function TranslationPanel({
                     Translating…
                   </p>
                   <p className="max-w-xs text-xs leading-relaxed text-muted">
-                    Sending your draft to the server translation API.
+                    Reading your text and preparing a response.
                   </p>
                 </>
               ) : result ? (
@@ -465,11 +465,11 @@ export function TranslationPanel({
                     aria-hidden="true"
                   />
                   <p className="text-sm font-semibold text-navy-900">
-                    Translation requires an external API
+                    Translation is not available right now
                   </p>
                   <p className="max-w-xs text-xs leading-relaxed text-muted">
-                    Configure the server translation key to enable live AI
-                    translation. No placeholder output is shown.
+                    Live translation is temporarily unavailable. No placeholder
+                    output is shown.
                   </p>
                 </>
               )}
@@ -602,13 +602,13 @@ export function TranslationPanel({
           title={
             serviceStatus === "ready"
               ? "Live interpretation, no invented answers"
-              : "External translation API required"
+              : "Translation is not available right now"
           }
           className="mt-5"
         >
           {serviceStatus === "ready"
             ? "Text translation, auto-detect and the meaning breakdown run through the server. Your draft and private notes stay in this browser; speech playback is not available yet."
-            : "Configure GEMINI_API_KEY on the server to enable live translation and language detection. Your draft and notes stay in local storage; no placeholder translations are displayed."}
+            : "Live translation is temporarily unavailable. Your draft and notes stay in local storage; no placeholder translations are displayed."}
         </Alert>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-navy-100 pt-5">
@@ -630,7 +630,7 @@ export function TranslationPanel({
                 serviceStatus === "ready" ? "text-cobalt-700" : "text-coral-600"
               }`}
             >
-              {serviceStatus === "ready" ? "API CONNECTED" : "API NOT CONNECTED"}
+              {serviceStatus === "ready" ? "READY TO TRANSLATE" : "UNAVAILABLE"}
             </span>
             <Button
               variant="primary"
@@ -641,8 +641,8 @@ export function TranslationPanel({
               }
               title={
                 serviceStatus === "ready"
-                  ? "Translate with the server API"
-                  : "Configure GEMINI_API_KEY on the server to enable live translation"
+                  ? "Translate this text"
+                  : "Live translation is not available right now"
               }
             >
               {isTranslating ? (

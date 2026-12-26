@@ -4,7 +4,7 @@ import { InterpretationView } from "@/components/features/interpretation-view";
 export const metadata: Metadata = {
   title: "Proverb Explorer",
   description:
-    "Planned literal and cultural interpretation for African proverbs without invented origin claims. Requires an external API.",
+    "Planned literal and cultural interpretation for African proverbs without invented origin claims.",
 };
 
 export default function ProverbsPage() {

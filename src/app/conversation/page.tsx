@@ -4,7 +4,7 @@ import { ConversationView } from "@/components/features/conversation-view";
 export const metadata: Metadata = {
   title: "Conversation Mode",
   description:
-    "Planned two-person translated conversation space. Requires an external API; no messages are simulated.",
+    "Planned two-person translated conversation space. No messages are simulated.",
 };
 
 export default function ConversationPage() {

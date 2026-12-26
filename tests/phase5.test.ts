@@ -15,12 +15,13 @@ describe("Interpretation and pronunciation surfaces", () => {
     assert.ok(FOOTER_NAV.some((item) => item.href === "/pronunciation"));
   });
 
-  it("labels external API dependency honestly in the interpretation view", () => {
+  it("labels interpretation features as unavailable without exposing implementation details", () => {
     const source = fs.readFileSync(
       path.join(process.cwd(), "src", "components", "features", "interpretation-view.tsx"),
       "utf8",
     );
-    assert.match(source, /External interpretation service required/);
-    assert.doesNotMatch(source, /\/api\//);
+    assert.match(source, /Not available yet/);
+    assert.match(source, /not connected yet/);
+    assert.doesNotMatch(source, /External API|external service|\/api\//);
   });
 });

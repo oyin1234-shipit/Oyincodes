@@ -35,7 +35,7 @@ export function ImageView() {
       <div className="mt-6 max-w-2xl">
         <Badge tone="coral" className="gap-1.5">
           <Clock className="h-3 w-3" aria-hidden="true" />
-          UI ready · External OCR required
+          Not available yet
         </Badge>
         <h1 className="mt-5 text-4xl font-bold leading-[1.08] tracking-[-0.04em] text-navy-900 sm:text-5xl">
           Image Translation
@@ -81,12 +81,12 @@ export function ImageView() {
                   type="file"
                   accept="image/jpeg,image/png,image/webp"
                   disabled
-                  title="External OCR service required"
+                  title="Not available yet"
                   className="mt-1.5 block w-full rounded-xl border border-dashed border-navy-200 bg-ivory-50 px-3 py-3 text-sm text-muted file:mr-3 file:rounded-lg file:border-0 file:bg-ivory-200 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-navy-800"
                 />
                 <p className="mt-2 text-xs text-muted">
                   Accepted formats, size limits and storage rules will be
-                  enforced by the external OCR service when enabled.
+                  enforced when image recognition is available.
                 </p>
               </div>
 
@@ -100,7 +100,7 @@ export function ImageView() {
                 <select
                   id="image-target"
                   disabled
-                  title="External OCR service required"
+                  title="Not available yet"
                   className="w-full rounded-xl border border-navy-200 bg-ivory-50 px-3 py-2.5 text-sm font-medium text-muted"
                 >
                   {LANGUAGES.map((language) => (
@@ -121,7 +121,7 @@ export function ImageView() {
                 type="button"
                 variant="primary"
                 disabled
-                title="External OCR service required"
+                title="Not available yet"
               >
                 <Upload className="h-4 w-4" aria-hidden="true" />
                 Extract &amp; translate

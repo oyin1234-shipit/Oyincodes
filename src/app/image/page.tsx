@@ -4,7 +4,7 @@ import { ImageView } from "@/components/features/image-view";
 export const metadata: Metadata = {
   title: "Image Translator",
   description:
-    "Planned language-gated image OCR and translation. Requires an external OCR service.",
+    "Planned language-gated image OCR and translation.",
 };
 
 export default function ImagePage() {

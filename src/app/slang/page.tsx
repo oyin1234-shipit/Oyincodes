@@ -4,7 +4,7 @@ import { InterpretationView } from "@/components/features/interpretation-view";
 export const metadata: Metadata = {
   title: "Slang Explorer",
   description:
-    "Planned contextual interpretation for African slang and informal expressions. Requires an external API.",
+    "Planned contextual interpretation for African slang and informal expressions.",
 };
 
 export default function SlangPage() {

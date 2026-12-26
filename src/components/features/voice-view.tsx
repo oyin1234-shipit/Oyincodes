@@ -34,7 +34,7 @@ export function VoiceView() {
       <div className="mt-6 max-w-2xl">
         <Badge tone="coral" className="gap-1.5">
           <Clock className="h-3 w-3" aria-hidden="true" />
-          UI ready · External speech API required
+          Not available yet
         </Badge>
         <h1 className="mt-5 text-4xl font-bold leading-[1.08] tracking-[-0.04em] text-navy-900 sm:text-5xl">
           Voice Translation
@@ -117,7 +117,7 @@ export function VoiceView() {
                 type="button"
                 variant="primary"
                 disabled
-                title="External speech service required"
+                title="Not available yet"
               >
                 <Mic className="h-4 w-4" aria-hidden="true" />
                 Start recording

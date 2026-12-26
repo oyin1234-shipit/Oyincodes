@@ -51,18 +51,18 @@ export function SavedView() {
         </h1>
         <p className="mt-3 text-base leading-relaxed text-muted">
           Keep notes you want to revisit in this browser, with quick copy and
-          review controls. Synced saved translations require an external backend.
+          review controls. Cross-device sync is not available yet.
         </p>
       </div>
 
       <div className="mt-8 max-w-5xl space-y-6">
         <UnavailablePanel
-          title="Synced saved translations are not available in this browser-only build"
-          description="Saving AI translations across devices requires an external service. The collection below contains only notes you saved locally in this browser; no saved translations are simulated."
+          title="Synced saved translations are not available yet"
+          description="The collection below contains only notes you saved locally in this browser; no saved translations are simulated."
           details={[
             "Save and unsave local notes",
             "Copy, review or remove saved entries",
-            "Cross-device collections when a backend is connected",
+            "Cross-device collections when accounts are available",
           ]}
         />
 

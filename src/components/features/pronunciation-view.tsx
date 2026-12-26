@@ -32,7 +32,7 @@ export function PronunciationView() {
       <div className="mt-6 max-w-2xl">
         <Badge tone="coral" className="gap-1.5">
           <Clock className="h-3 w-3" aria-hidden="true" />
-          UI ready · External API required
+          Not available yet
         </Badge>
         <h1 className="mt-5 text-4xl font-bold leading-[1.08] tracking-[-0.04em] text-navy-900 sm:text-5xl">
           Pronunciation guidance
@@ -76,7 +76,7 @@ export function PronunciationView() {
                 <select
                   id="pronunciation-language"
                   disabled
-                  title="External pronunciation service required"
+                  title="Not available yet"
                   className="w-full rounded-xl border border-navy-200 bg-ivory-50 px-3 py-2.5 text-sm font-medium text-muted"
                 >
                   {LANGUAGES.map((language) => (
@@ -99,7 +99,7 @@ export function PronunciationView() {
                   type="text"
                   disabled
                   placeholder="Input will be enabled when pronunciation guidance is connected…"
-                  title="External pronunciation service required"
+                  title="Not available yet"
                   className="w-full rounded-xl border border-navy-200 bg-ivory-50 px-3 py-2.5 text-sm text-navy-900 placeholder:text-muted/70"
                 />
               </div>
@@ -114,7 +114,7 @@ export function PronunciationView() {
                 type="button"
                 variant="primary"
                 disabled
-                title="External pronunciation service required"
+                title="Not available yet"
               >
                 <Volume2 className="h-4 w-4" aria-hidden="true" />
                 Show guidance

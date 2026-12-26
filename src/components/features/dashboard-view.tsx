@@ -57,8 +57,8 @@ export function DashboardView() {
 
       <div className="mt-8 space-y-6">
         <UnavailablePanel
-          title="Accounts and synced data require an external backend"
-          description="This browser-only build has no authentication or remote database. No sign-in state, AI translation history, synced saved items or usage figures are displayed or invented."
+          title="Accounts and synced data are not available yet"
+          description="Accounts and cross-device sync are not available yet. No sign-in state, AI translation history, synced saved items or usage figures are displayed or invented."
           details={[
             "Sign in or create an account when an authentication service is available",
             "Review and delete your translation history",
@@ -76,7 +76,7 @@ export function DashboardView() {
               Account
             </div>
             <p className="mt-3 text-sm text-muted">
-              Not signed in. Accounts require an external authentication backend.
+              Not signed in. Accounts are not available yet.
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               <Link href="/login" className={buttonStyles("outline", "sm")}>
@@ -185,7 +185,7 @@ export function DashboardView() {
             <div className="mt-4 space-y-3">
               <EmptyState
                 title="No usage or plan figures shown"
-                description="Allowances, usage enforcement, subscription status and payment checkout require an external backend. No prices or numeric limits are hardcoded."
+                description="Allowances, usage enforcement, subscription status and payment checkout are not available yet. No prices or numeric limits are hardcoded."
                 action={
                   <div className="flex flex-wrap justify-center gap-2">
                     <Link
@@ -204,9 +204,8 @@ export function DashboardView() {
                 }
               />
               <Alert tone="info" title="Usage and billing pending">
-                No translation requests are counted or limited in this browser
-                build. No payment can be made until external billing is
-                connected.
+                No translation requests are counted or limited. No payment can
+                be made until billing is available.
               </Alert>
               <Alert tone="info" title="Privacy by design">
                 Your translator draft and notes stay in this browser&apos;s
